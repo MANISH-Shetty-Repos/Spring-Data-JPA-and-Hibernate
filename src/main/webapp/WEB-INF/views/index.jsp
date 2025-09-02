@@ -23,10 +23,19 @@ welcome to my project
     <input type="submit">
 </form>
 <hr>
-"
+
 <br>
 <form action="remveAlien" method="post">
     Enter your id to remove <input type="text" name="aid"><br>
+    <input type="submit">
+</form>
+
+<hr>
+
+<br>
+<form action="updateAlien" method="get">
+    Enter your id to update the name <input type="text" name="aid"><br>
+    Enter the updating name <input type="text" name="aname"><br>
     <input type="submit">
 </form>
 

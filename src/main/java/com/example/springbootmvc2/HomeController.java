@@ -74,4 +74,23 @@ public class HomeController {
 
         return "result";
     }
+
+    @GetMapping("updateAlien")
+    public String updateAlien(@RequestParam int aid, @RequestParam String aname, Model model) {
+
+        Alien alien = repository.findById(aid)
+                .orElseThrow(() -> new RuntimeException("Alien not found with id " + aid));
+
+        // update the name
+        alien.setAname(aname);
+
+        // save back to DB
+        repository.save(alien);
+
+        // add to model
+        model.addAttribute("result", alien);
+
+        return "show";
+    }
+
 }
